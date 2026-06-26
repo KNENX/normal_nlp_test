@@ -4,26 +4,29 @@
 
 ## 核心文件
 
-| 文件 | 作用 |
-|------|------|
-| `main.py` | 批量处理 `test_input.txt` 中的查询，结果输出到 `output.csv` |
-| `quick_test.py` | 交互式单条测试脚本，运行时输入 API Key、模型和查询语句 |
-| `test_input.txt` | 批量测试用例文件（30条示例查询） |
-| `.env.example` | 环境变量模板，复制为 `.env` 后填入 API Key |
+| 文件             | 作用                                                        |
+| ---------------- | ----------------------------------------------------------- |
+| `main.py`        | 批量处理 `test_input.txt` 中的查询，结果输出到 `output.csv` |
+| `quick_test.py`  | 交互式单条测试脚本，运行时输入 API Key、模型和查询语句      |
+| `test_input.txt` | 批量测试用例文件（30条示例查询）                            |
+| `.env.example`   | 环境变量模板，复制为 `.env` 后填入 API Key                  |
+| `prompts`        | 存放提示词的文件夹 ｜                                       |
 
 ## 配置方法
 
 1. 复制环境变量模板：
+
    ```bash
    cp .env.example .env
    ```
 
 2. 编辑 `.env` 文件，填入你的 API Key：
+
    ```bash
-   SILICONFLOW_API_KEY=你的_api_key
+   API_KEY=你的_api_key
    ```
 
-3. （可选）修改 `SILICONFLOW_BASE_URL` 为其他兼容 OpenAI 格式的 API 地址
+3. （可选）修改 `BASE_URL` 为其他兼容 OpenAI 格式的 API 地址
 
 ## 测试流程
 
@@ -36,6 +39,7 @@ python quick_test.py
 ```
 
 使用前需修改 `quick_test.py` 中的四个占位符：
+
 - `api_key`：填入你的 API Key
 - `base_url`：API 地址（默认 SiliconFlow）
 - `model`：模型名称
@@ -50,6 +54,7 @@ python main.py
 ```
 
 程序会：
+
 1. 读取 `test_input.txt` 中的查询列表
 2. 逐条调用 LLM 进行语义提取
 3. 将原始输入和 LLM 输出保存到 `output.csv`
@@ -70,6 +75,7 @@ pip install openai python-dotenv
 ## .gitignore 建议
 
 确保已添加：
+
 ```
 .env
 output.csv
