@@ -1,9 +1,12 @@
 from openai import OpenAI
 from datetime import datetime
+from dotenv import load_dotenv
+import os
+load_dotenv()
 
 client = OpenAI(
-    api_key="填写密钥",
-    base_url="服务商请求地址"
+    api_key = os.environ.get("API_KEY"),
+    base_url = os.environ.get("BASE_URL")
 )
 
 SYSTEM_PROMPT = """
@@ -66,10 +69,10 @@ current_time = datetime.now().strftime("%Y-%m-%d")
 SYSTEM_PROMPT = SYSTEM_PROMPT.replace("{{CURRENT_TIME}}", current_time)
 
 response = client.chat.completions.create(
-    model="模型名称",
+    model="qwen2.5-omni-7b",
     messages=[
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": "查询语句"}
+        {"role": "user", "content": "查询2023年、2024年和2025年章丘区耕地改成草皮地各年总面积"}
     ],
     temperature=0.0,
     response_format={"type": "json_object"}

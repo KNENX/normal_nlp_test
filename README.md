@@ -10,7 +10,7 @@
 | `quick_test.py`  | 交互式单条测试脚本，运行时输入 API Key、模型和查询语句      |
 | `test_input.txt` | 批量测试用例文件（30条示例查询）                            |
 | `.env.example`   | 环境变量模板，复制为 `.env` 后填入 API Key                  |
-| `prompts`        | 存放提示词的文件夹 ｜                                       |
+| `prompts`        | 存放提示词的文件夹                                          |
 
 ## 配置方法
 
